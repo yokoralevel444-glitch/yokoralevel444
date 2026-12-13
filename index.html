@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>YOKORA LEVEL – Ropa exclusiva</title>
+<meta name="claude:search" content="Plantilla de tienda de ropa en línea de estilo streetwear minimalista. Tiene menú con submenú de tienda, rejilla de colecciones, carrito lateral y formulario de suscripción. Similar a una tienda de moda tipo Shopify.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f2ee;--fg:#111;--mut:#6b6b6b;--line:#d9d6cf;--card:#e7e4dd;--inv-bg:#111;--inv-fg:#f4f2ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--fg:#f1efea;--mut:#9a9a9a;--line:#2a2a2a;--card:#1a1a1a;--inv-bg:#f1efea;--inv-fg:#0d0d0d}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--fg:#f1efea;--mut:#9a9a9a;--line:#2a2a2a;--card:#1a1a1a;--inv-bg:#f1efea;--inv-fg:#0d0d0d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.2em}
+nav{display:flex;gap:28px;font-size:13px}
+nav a,.btn-link{cursor:pointer;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0}
+nav a:hover,.btn-link:hover{opacity:.55}
+.right{display:flex;gap:18px;font-size:13px}
+.menu-toggle{display:none}
+.shop-panel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:24px;grid-template-columns:repeat(4,1fr);gap:24px;font-size:13px}
+.shop-panel.open{display:grid}
+.shop-panel h4{margin:0 0 10px;font-size:12px;color:var(--mut)}
+.shop-panel a{display:block;padding:4px 0}
+.hero{padding:96px 24px 72px;border-bottom:1px solid var(--line)}
+.hero small{color:var(--mut);font-size:12px}
+.hero h1{font-size:clamp(40px,10vw,120px);line-height:.95;margin:16px 0 28px;font-weight:800;letter-spacing:.02em}
+.cta{display:inline-block;background:var(--inv-bg);color:var(--inv-fg);padding:14px 26px;font-size:12px;border:0;cursor:pointer;letter-spacing:.12em}
+.banner{background:var(--inv-bg);color:var(--inv-fg);text-align:center;padding:10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px;background:var(--line)}
+.col{position:relative;aspect-ratio:3/4;background:var(--card);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;overflow:hidden}
+.col::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--g1),var(--g2));opacity:.85;transition:transform .5s}
+.col:hover::before{transform:scale(1.06)}
+.col span,.col b{position:relative;color:#fff}
+.col b{font-size:20px;letter-spacing:.14em}
+.col span{font-size:11px;margin-top:8px;letter-spacing:.14em}
+.sec-title{padding:48px 24px 20px;font-size:12px;color:var(--mut)}
+.news{padding:80px 24px;text-align:center;border-top:1px solid var(--line)}
+.news h3{font-size:clamp(24px,4vw,40px);margin:8px 0 12px}
+.news p{color:var(--mut);font-size:13px;max-width:460px;margin:0 auto 24px;line-height:1.6;letter-spacing:.02em}
+.news form,.news .row{display:flex;gap:0;max-width:480px;margin:0 auto}
+.news input{flex:1;padding:14px;border:1px solid var(--fg);background:transparent;color:var(--fg);font:inherit;min-width:0}
+.msg{margin-top:14px;font-size:12px;min-height:16px}
+footer{border-top:1px solid var(--line);padding:28px 24px;display:flex;justify-content:space-between;font-size:11px;color:var(--mut);flex-wrap:wrap;gap:10px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s;z-index:40;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:20px}
+.items{flex:1;overflow:auto;font-size:13px;color:var(--mut)}
+.item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:var(--fg)}
+.note{font-size:11px;color:var(--mut);margin:14px 0;line-height:1.5}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+.shade.open{opacity:1;pointer-events:auto}
+@media(max-width:760px){nav{display:none}.menu-toggle{display:inline}.shop-panel{grid-template-columns:1fr 1fr}.hero{padding:56px 20px}}
+</style>
+</head>
+<body>
+<div class="banner">ENVÍOS A TODO MÉXICO · NUEVA COLECCIÓN DISPONIBLE</div>
+<header>
+  <a class="logo" href="#">YOKORA LEVEL</a>
+  <nav>
+    <button class="btn-link" id="shopBtn" aria-expanded="false">SHOP</button>
+    <a href="#colecciones">COLECCIONES</a>
+    <a href="#studio">STUDIO</a>
+    <a href="#community">COMMUNITY</a>
+    <a href="#archive">ARCHIVE</a>
+  </nav>
+  <div class="right">
+    <button class="btn-link menu-toggle" id="mobShop">SHOP</button>
+    <button class="btn-link" id="cartBtn">CARRITO (<span id="count">0</span>)</button>
+  </div>
+  <div class="shop-panel" id="shopPanel">
+    <div><h4>MUJER</h4><a href="#colecciones">Ver todo</a><a href="#colecciones">Hoodies</a><a href="#colecciones">Tops</a><a href="#colecciones">Accesorios</a></div>
+    <div><h4>HOMBRE</h4><a href="#colecciones">Ver todo</a><a href="#colecciones">Hoodies</a><a href="#colecciones">Camisas</a><a href="#colecciones">Accesorios</a></div>
+    <div><h4>ESPECIAL</h4><a href="#colecciones">Archivo reciclado</a><a href="#colecciones">Accesorios</a></div>
+    <div><h4>COLECCIONES</h4><a href="#colecciones">Índice completo</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <small>YOKORA LEVEL / PIEZAS SELECCIONADAS</small>
+  <h1>EXPLORA<br>LA TIENDA</h1>
+  <a class="cta" href="#colecciones">VER COLECCIONES ↗</a>
+</section>
+
+<div class="sec-title" id="colecciones">COLECCIONES / CATEGORÍAS</div>
+<div class="grid" id="grid"></div>
+
+<section class="news" id="community">
+  <small style="color:var(--mut);font-size:12px">LA MISIÓN CONTINÚA</small>
+  <h3>Únete a la familia</h3>
+  <p>Regístrate para recibir novedades, lanzamientos y beneficios exclusivos.</p>
+  <div class="row"><input id="email" type="email" placeholder="TU CORREO ELECTRÓNICO" aria-label="Correo electrónico"><button class="cta" id="join">UNIRME</button></div>
+  <div class="msg" id="msg"></div>
+</section>
+
+<footer id="studio"><span>© 2026 YOKORA LEVEL</span><span id="archive">Hecho con HTML, CSS y JavaScript</span></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <div class="drawer-head"><b>TU CARRITO</b><button class="btn-link" id="closeCart">× CERRAR</button></div>
+  <div class="items" id="items">Tu carrito está vacío.</div>
+  <p class="note">Envío e impuestos se calculan al finalizar la compra.</p>
+  <button class="cta" id="checkout">PAGAR AHORA</button>
+</aside>
+
+<script>
+var cols=[
+["COLECCIÓN UNO","#2b2b2b","#6a5acd",450],
+["COLECCIÓN DOS","#0f3d3e","#3fa7a0",520],
+["OLEAJE","#12355b","#4a90d9",480],
+["ARCHIVO RECICLADO","#4a2c1a","#c58a4b",650],
+["NOCHE","#1a0f2e","#8e3b9e",590],
+["JAPÓN","#5a1a1a","#d9534f",540],
+["ACCESORIOS","#2e3a1f","#8fae4a",320],
+["PRÓXIMAMENTE","#222","#555",0]
+];
+var grid=document.getElementById("grid"),cart=[];
+cols.forEach(function(c,i){
+  var d=document.createElement("div");d.className="col";
+  d.style.setProperty("--g1",c[1]);d.style.setProperty("--g2",c[2]);
+  d.innerHTML="<b>"+c[0]+"</b><span>"+(c[3]?"VER MÁS · $"+c[3]+" MXN":"AVÍSAME")+"</span>";
+  d.style.cursor="pointer";
+  d.onclick=function(){if(c[3]){cart.push({n:c[0],p:c[3]});render();open(true)}else{document.getElementById("email").focus()}};
+  grid.appendChild(d);
+});
+function $(i){return document.getElementById(i)}
+function render(){
+  $("count").textContent=cart.length;
+  if(!cart.length){$("items").textContent="Tu carrito está vacío.";return}
+  $("items").innerHTML="";
+  var t=0;
+  cart.forEach(function(x){t+=x.p;var r=document.createElement("div");r.className="item";r.innerHTML="<span>"+x.n+"</span><span>$"+x.p+"</span>";$("items").appendChild(r)});
+  var s=document.createElement("div");s.className="item";s.innerHTML="<b>TOTAL</b><b>$"+t+" MXN</b>";$("items").appendChild(s);
+}
+function open(v){$("drawer").classList.toggle("open",v);$("shade").classList.toggle("open",v)}
+$("cartBtn").onclick=function(){open(true)};
+$("closeCart").onclick=$("shade").onclick=function(){open(false)};
+$("checkout").onclick=function(){$("items").insertAdjacentHTML("beforeend","<p class='note'>Aquí conectarías una pasarela de pago real.</p>")};
+function togglePanel(){var p=$("shopPanel"),o=!p.classList.contains("open");p.classList.toggle("open",o);$("shopBtn").setAttribute("aria-expanded",o)}
+$("shopBtn").onclick=togglePanel;$("mobShop").onclick=togglePanel;
+document.querySelectorAll(".shop-panel a").forEach(function(a){a.onclick=function(){$("shopPanel").classList.remove("open")}});
+$("join").onclick=function(){
+  var v=$("email").value.trim();
+  $("msg").textContent=/^\S+@\S+\.\S+$/.test(v)?"¡Listo! Gracias por unirte.":"Escribe un correo válido.";
+};
+</script>
+</body>
+</html>
